@@ -65,15 +65,16 @@ class AlignedStorage {
 
   template <bool CanMemcpy = can_memcpy>
   static typename std::enable_if<CanMemcpy>::type move_construct_several(
-      AlignedStorage* ARROW_RESTRICT src, AlignedStorage* ARROW_RESTRICT dest, size_t n,
-      size_t memcpy_length) noexcept {
+      AlignedStorage* ARROW_RESTRICT src, AlignedStorage* ARROW_RESTRICT dest,
+      [[maybe_unused]] size_t n, size_t memcpy_length) noexcept {
     memcpy(dest->get(), src->get(), memcpy_length * sizeof(T));
   }
 
   template <bool CanMemcpy = can_memcpy>
   static typename std::enable_if<CanMemcpy>::type
   move_construct_several_and_destroy_source(AlignedStorage* ARROW_RESTRICT src,
-                                            AlignedStorage* ARROW_RESTRICT dest, size_t n,
+                                            AlignedStorage* ARROW_RESTRICT dest,
+                                            [[maybe_unused]] size_t n,
                                             size_t memcpy_length) noexcept {
     memcpy(dest->get(), src->get(), memcpy_length * sizeof(T));
   }
@@ -81,7 +82,7 @@ class AlignedStorage {
   template <bool CanMemcpy = can_memcpy>
   static typename std::enable_if<!CanMemcpy>::type move_construct_several(
       AlignedStorage* ARROW_RESTRICT src, AlignedStorage* ARROW_RESTRICT dest, size_t n,
-      size_t memcpy_length) noexcept {
+      [[maybe_unused]] size_t memcpy_length) noexcept {
     for (size_t i = 0; i < n; ++i) {
       new (dest[i].get()) T(std::move(*src[i].get()));
     }
@@ -89,9 +90,9 @@ class AlignedStorage {
 
   template <bool CanMemcpy = can_memcpy>
   static typename std::enable_if<!CanMemcpy>::type
-  move_construct_several_and_destroy_source(AlignedStorage* ARROW_RESTRICT src,
-                                            AlignedStorage* ARROW_RESTRICT dest, size_t n,
-                                            size_t memcpy_length) noexcept {
+  move_construct_several_and_destroy_source(
+      AlignedStorage* ARROW_RESTRICT src, AlignedStorage* ARROW_RESTRICT dest, size_t n,
+      [[maybe_unused]] size_t memcpy_length) noexcept {
     for (size_t i = 0; i < n; ++i) {
       new (dest[i].get()) T(std::move(*src[i].get()));
       src[i].destroy();

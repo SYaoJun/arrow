@@ -62,7 +62,7 @@ struct ScalarFromArraySlotImpl {
   template <typename T>
   using ScalarType = typename TypeTraits<T>::ScalarType;
 
-  Status Visit(const NullArray& a) {
+  Status Visit([[maybe_unused]] const NullArray& a) {
     out_ = std::make_shared<NullScalar>();
     return Status::OK();
   }

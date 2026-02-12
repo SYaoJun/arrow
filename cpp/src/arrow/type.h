@@ -566,7 +566,9 @@ class CTypeImpl : public BASE {
 
   std::string name() const override { return DERIVED::type_name(); }
 
-  std::string ToString(bool show_metadata = false) const override { return this->name(); }
+  std::string ToString([[maybe_unused]] bool show_metadata = false) const override {
+    return this->name();
+  }
 };
 
 template <typename DERIVED, typename BASE, Type::type TYPE_ID, typename C_TYPE>

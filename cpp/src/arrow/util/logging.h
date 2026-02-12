@@ -239,7 +239,7 @@ class NullLog {
   ///   The object to send into the nil sink.
   /// @return Reference to the updated object.
   template <class T>
-  NullLog& operator<<(const T& t) {
+  NullLog& operator<<([[maybe_unused]] const T& t) {
     return *this;
   }
 };
